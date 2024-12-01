@@ -4,11 +4,11 @@ file(GLOB_RECURSE AOC_SRC src
     *.cpp
     *.hpp)
 
-add_library (AoC STATIC
+add_executable (AdventOfCode
     ${AOC_SRC}
 )
 
-target_include_directories(AoC PRIVATE src)
+target_include_directories(AdventOfCode PRIVATE src)
 
 # set to correct folder
-set_property(TARGET AoC PROPERTY FOLDER "AoC") 
+set_property(TARGET AdventOfCode PROPERTY FOLDER "AdventOfCode")
