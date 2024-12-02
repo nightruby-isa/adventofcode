@@ -1,13 +1,13 @@
 #include <iostream>
 
-#include "day1/day1.hpp"
+#include "day01/day01.hpp"
 
 using namespace nightruby::aoc;
 
 int main() {
     std::cout << "AoC 2024 by Ruby Isabella Chris Sami\n\n";
 
-    runDay1();
+    runday01();
 
     return 0;
 }

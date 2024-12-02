@@ -1,5 +1,5 @@
 ﻿#pragma once
 
 namespace nightruby::aoc {
-    void runDay1();
+    void runday01();
 }

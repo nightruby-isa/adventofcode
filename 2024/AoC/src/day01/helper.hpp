@@ -3,7 +3,7 @@
 #include <string>
 #include <unordered_map>
 
-namespace nightruby::aoc::day1 {
+namespace nightruby::aoc::day01 {
     struct State {
         std::list<int32_t> listA;
         std::list<int32_t> listB;

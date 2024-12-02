@@ -4,7 +4,7 @@
 #include "helper/string.hpp"
 
 
-nightruby::aoc::day1::State nightruby::aoc::day1::convertLine(const std::string& line, const State& state) {
+nightruby::aoc::day01::State nightruby::aoc::day01::convertLine(const std::string& line, const State& state) {
     auto parts = split(line, "\\s+");
 
     auto a(state.listA);
@@ -19,13 +19,13 @@ nightruby::aoc::day1::State nightruby::aoc::day1::convertLine(const std::string&
     };
 }
 
-std::list<int32_t> nightruby::aoc::day1::sortList(const std::list<int32_t>& list) {
+std::list<int32_t> nightruby::aoc::day01::sortList(const std::list<int32_t>& list) {
     auto newList(list);
     newList.sort();
     return newList;
 }
 
-std::unordered_map<int32_t, int32_t> nightruby::aoc::day1::countOccurrences(const std::list<int32_t>& list) {
+std::unordered_map<int32_t, int32_t> nightruby::aoc::day01::countOccurrences(const std::list<int32_t>& list) {
     std::unordered_map<int32_t, int32_t> map;
 
     for (auto value : list) {
@@ -35,7 +35,7 @@ std::unordered_map<int32_t, int32_t> nightruby::aoc::day1::countOccurrences(cons
     return map;
 }
 
-std::list<int32_t> nightruby::aoc::day1::calcDifferences(
+std::list<int32_t> nightruby::aoc::day01::calcDifferences(
     const std::list<int32_t>& listA,
     const std::list<int32_t>& listB) {
     const auto size = listA.size();
@@ -54,7 +54,7 @@ std::list<int32_t> nightruby::aoc::day1::calcDifferences(
     return differences;
 }
 
-std::list<int32_t> nightruby::aoc::day1::calcSimilarity(
+std::list<int32_t> nightruby::aoc::day01::calcSimilarity(
     const std::list<int32_t>& list,
     const std::unordered_map<int32_t, int32_t>& occurrencesByValue) {
     std::list<int32_t> differences;
@@ -66,7 +66,7 @@ std::list<int32_t> nightruby::aoc::day1::calcSimilarity(
     return differences;
 }
 
-int32_t nightruby::aoc::day1::sumList(const std::list<int32_t>& list) {
+int32_t nightruby::aoc::day01::sumList(const std::list<int32_t>& list) {
     auto sum = 0;
 
     for (const auto value : list) {

@@ -1,13 +1,13 @@
-﻿#include "day1.hpp"
+﻿#include "day01.hpp"
 
 #include <iostream>
 
 #include "helper.hpp"
 #include "helper/file.hpp"
 
-using namespace nightruby::aoc::day1;
+using namespace nightruby::aoc::day01;
 
-void nightruby::aoc::runDay1() {
+void nightruby::aoc::runday01() {
     std::cout << "Day 01\n";
 
     const auto state = readInput<State>("inputs/day01.txt", State(), convertLine);
