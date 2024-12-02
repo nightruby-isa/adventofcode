@@ -2,10 +2,7 @@
 #include <functional>
 #include <string>
 #include <fstream>
-
 #include <filesystem>
-#include <iostream>
-namespace fs = std::filesystem;
 
 namespace nightruby::aoc {
     template<typename T>
@@ -13,9 +10,6 @@ namespace nightruby::aoc {
         const std::string& fileName,
         const T& initState,
         std::function<T(const std::string& line, const T& state)> lineConversion) {
-
-        fs::path p = fileName;
-        std::cout << absolute(p);
         
         std::ifstream file;
         file.open(fileName);
