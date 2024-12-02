@@ -16,5 +16,5 @@ void nightruby::aoc::runday01() {
     std::cout << "\n";
     std::cout << "Challenge 2: Similarity of list is " << sumList(calcSimilarity(state.listA, countOccurrences(state.listB)));
 
-    std::cout << "\n";
+    std::cout << "\n\n";
 }
