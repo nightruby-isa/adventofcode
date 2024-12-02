@@ -1,5 +1,6 @@
 ﻿#include "helper.hpp"
 
+#include "helper/map.hpp"
 #include "helper/string.hpp"
 
 
@@ -24,6 +25,16 @@ std::list<int32_t> nightruby::aoc::day1::sortList(const std::list<int32_t>& list
     return newList;
 }
 
+std::unordered_map<int32_t, int32_t> nightruby::aoc::day1::countOccurrences(const std::list<int32_t>& list) {
+    std::unordered_map<int32_t, int32_t> map;
+
+    for (auto value : list) {
+        map.insert_or_assign(value, findOr(map, value, 0) + 1);
+    }
+    
+    return map;
+}
+
 std::list<int32_t> nightruby::aoc::day1::calcDifferences(
     const std::list<int32_t>& listA,
     const std::list<int32_t>& listB) {
@@ -38,6 +49,18 @@ std::list<int32_t> nightruby::aoc::day1::calcDifferences(
 
         ++itA;
         ++itB;
+    }
+
+    return differences;
+}
+
+std::list<int32_t> nightruby::aoc::day1::calcSimilarity(
+    const std::list<int32_t>& list,
+    const std::unordered_map<int32_t, int32_t>& occurrencesByValue) {
+    std::list<int32_t> differences;
+
+    for (auto value : list) {
+        differences.push_back(value * findOr(occurrencesByValue, value, 0));
     }
 
     return differences;

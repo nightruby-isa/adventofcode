@@ -13,6 +13,8 @@ void nightruby::aoc::runDay1() {
     const auto state = readInput<State>("inputs/day01.txt", State(), convertLine);
 
     std::cout << "Challenge 1: Difference of list is " << sumList(calcDifferences(sortList(state.listA), sortList(state.listB)));
+    std::cout << "\n";
+    std::cout << "Challenge 2: Similarity of list is " << sumList(calcSimilarity(state.listA, countOccurrences(state.listB)));
 
     std::cout << "\n";
 }
