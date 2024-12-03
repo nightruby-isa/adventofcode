@@ -15,9 +15,14 @@ void nightruby::aoc::runday02() {
 
     const auto state = readInput<State>("inputs/day02.txt", State(), convertLine);
 
-    const auto c1SingleEvaluation = _and<EvaluationData>(evaluateAscending, evaluateDifference);
-    const auto c1Evaluation = partial<bool, std::list<int32_t>, std::function<bool(EvaluationData)>>(evaluateReport, c1SingleEvaluation);
-    std::cout << "Challenge 1: Number of save reports is " << countSaveReports(map<std::list<int32_t>, bool>(state.reports, c1Evaluation));
+    const auto singleEvaluation = _and<EvaluationData>(evaluateAscending, evaluateDifference);
+    const auto instantEvaluation = partial<bool, std::list<int32_t>, std::function<bool(EvaluationData)>>(instantFailEvaluation, singleEvaluation);
+    std::cout << "Challenge 1: Number of save reports is " << countSaveReports(map<std::list<int32_t>, bool>(state.reports, instantEvaluation));
 
     std::cout << "\n";
+    
+    const auto dampenedEvaluation = partial<bool, std::list<int32_t>, std::function<bool(EvaluationData)>>(singleRerunEvaluation, singleEvaluation);
+    std::cout << "Challenge 2: Number of save reports is " << countSaveReports(map<std::list<int32_t>, bool>(state.reports, dampenedEvaluation));
+
+    std::cout << "\n\n";
 }

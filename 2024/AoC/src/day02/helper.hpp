@@ -20,7 +20,15 @@ namespace nightruby::aoc::day02 {
 
     bool evaluateDifference(const EvaluationData& data);
     
-    bool evaluateReport(const std::list<int32_t>& report, std::function<bool(EvaluationData data)> eval);
+    bool instantFailEvaluation(const std::list<int32_t>& report, const std::function<bool(EvaluationData data)>& eval);
+
+    bool singleRerunEvaluation(const std::list<int32_t>& report, const std::function<bool(EvaluationData data)>& eval);
+
+    bool evaluateReport(
+        const std::list<int32_t>& report,
+        std::function<bool(EvaluationData data)> eval,
+        const int32_t& skipIndex,
+        std::function<bool(const int32_t&, const int32_t&)> reevaluation);
     
     int32_t countSaveReports(std::vector<bool> reportResults);
 }
