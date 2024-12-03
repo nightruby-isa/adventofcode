@@ -38,4 +38,20 @@ namespace nightruby::aoc {
 
         return matches;
     }
+
+    inline std::vector<std::string> matchGroups(const std::string& s, const std::string& regex) {
+        std::vector<std::string> groups;
+        
+        const std::regex rgx(regex);
+        std::smatch match;
+        
+        if (std::regex_search(s, match, rgx)) {
+            // idx 0 => whole match, which is irrelevant
+            for (int i = 1; i < match.size(); ++i) {
+                groups.push_back(match.str(i));
+            }
+        }
+
+        return groups;
+    }
 }

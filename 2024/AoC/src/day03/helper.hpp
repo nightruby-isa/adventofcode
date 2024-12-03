@@ -9,4 +9,6 @@ namespace nightruby::aoc::day03 {
     };
 
     State convertLine(const std::string& line, const State& state);
+
+    int32_t evaluateMul(std::string s);
 }

@@ -13,3 +13,8 @@ nightruby::aoc::day03::State nightruby::aoc::day03::convertLine(const std::strin
         .muls = muls
     };
 }
+
+int32_t nightruby::aoc::day03::evaluateMul(std::string s) {
+    const auto values = matchGroups(s, "mul\\(([0-9]+),([0-9]+)\\)");
+    return std::stoi(values[0]) * std::stoi(values[1]);
+}
