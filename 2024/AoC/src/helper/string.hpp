@@ -24,7 +24,18 @@ namespace nightruby::aoc {
         return substrs;
     }
 
-    inline std::vector<std::string> matches(const std::string& s, const std::string& regex) {
+    inline bool matches(const std::string& s, const std::string& regex) {
+        std::vector<std::string> groups;
+        
+        const std::regex rgx(regex);
+        std::smatch match;
+
+        // idx 0 => whole match
+        return std::regex_search(s, match, rgx)
+            && match.str(0) == s;
+    }
+
+    inline std::vector<std::string> getMatches(const std::string& s, const std::string& regex) {
         std::vector<std::string> matches;
         
         const std::regex rgx(regex);
@@ -39,7 +50,7 @@ namespace nightruby::aoc {
         return matches;
     }
 
-    inline std::vector<std::string> matchGroups(const std::string& s, const std::string& regex) {
+    inline std::vector<std::string> getMatchedGroups(const std::string& s, const std::string& regex) {
         std::vector<std::string> groups;
         
         const std::regex rgx(regex);

@@ -18,7 +18,7 @@ void nightruby::aoc::runday03() {
 
     std::cout << "\n";
     
-    std::cout << "Challenge 2: ";
+    std::cout << "Challenge 2: Sum of multiplication is " << sum(map<std::string, int32_t>(purge(state.muls), evaluateMul));
 
     std::cout << "\n\n";
 }
