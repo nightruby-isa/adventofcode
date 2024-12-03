@@ -23,4 +23,19 @@ namespace nightruby::aoc {
 
         return substrs;
     }
+
+    inline std::vector<std::string> matches(const std::string& s, const std::string& regex) {
+        std::vector<std::string> matches;
+        
+        const std::regex rgx(regex);
+
+        std::sregex_iterator iter(s.begin(), s.end(), rgx);
+        const std::sregex_iterator end;
+
+        for ( ; iter != end; ++iter) {
+            matches.push_back(iter->str());
+        }
+
+        return matches;
+    }
 }
