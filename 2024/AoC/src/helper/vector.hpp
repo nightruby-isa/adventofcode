@@ -14,6 +14,17 @@ namespace nightruby::aoc {
         return result;
     }
 
+    template<typename V>
+    std::vector<V> flatten(const std::vector<std::vector<V>>& list) {
+        std::vector<V> r;
+        
+        for (const auto value : list) {
+            r.insert(r.end(), value.begin(), value.end());
+        }
+
+        return r;
+    }
+
     template<typename R, typename V>
     R reduce(const std::vector<V>& list, const std::function<R(const R&, const V&)>& reduce, const R& init) {
         auto r = init;
@@ -27,5 +38,9 @@ namespace nightruby::aoc {
 
     inline int32_t sum(const std::vector<int32_t>& list) {
         return reduce<int32_t, int32_t>(list, [](int32_t a, int32_t b) { return a + b; }, 0);
+    }
+
+    inline int32_t sum(const std::vector<bool>& list) {
+        return reduce<int32_t, bool>(list, [](int32_t a, bool b) { return b ? a + 1 : a; }, 0);
     }
 }
