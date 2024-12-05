@@ -5,7 +5,7 @@
 
 
 nightruby::aoc::day01::State nightruby::aoc::day01::convertLine(const std::string& line, const State& state) {
-    auto parts = split(line, "\\s+");
+    auto parts = splitList(line, "\\s+");
 
     auto a(state.listA);
     auto b(state.listB);

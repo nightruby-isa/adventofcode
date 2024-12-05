@@ -7,7 +7,7 @@
 #include "helper/string.hpp"
 
 nightruby::aoc::day02::State nightruby::aoc::day02::convertLine(const std::string& line, const State& state) {
-    auto parts = split(line, "\\s+");
+    auto parts = splitList(line, "\\s+");
     
     auto reports(state.reports);
 
