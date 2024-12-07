@@ -14,6 +14,17 @@ namespace nightruby::aoc {
         return result;
     }
 
+    inline std::vector<int64_t> mapToLong(const std::vector<std::string>& list) {
+        std::vector<int64_t> result;
+        result.reserve(list.size());
+
+        for (auto el : list) {
+            result.push_back(std::stoll(el));
+        }
+        
+        return result;
+    }
+
     template<typename V>
     std::vector<V> flatten(const std::vector<std::vector<V>>& list) {
         std::vector<V> r;
@@ -38,6 +49,10 @@ namespace nightruby::aoc {
 
     inline int32_t sum(const std::vector<int32_t>& list) {
         return reduce<int32_t, int32_t>(list, [](int32_t a, int32_t b) { return a + b; }, 0);
+    }
+
+    inline int64_t sum(const std::vector<int64_t>& list) {
+        return reduce<int64_t, int64_t>(list, [](int64_t a, int64_t b) { return a + b; }, 0);
     }
 
     inline int32_t sum(const std::vector<bool>& list) {
