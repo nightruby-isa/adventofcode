@@ -58,4 +58,8 @@ namespace nightruby::aoc {
     inline int32_t sum(const std::vector<bool>& list) {
         return reduce<int32_t, bool>(list, [](int32_t a, bool b) { return b ? a + 1 : a; }, 0);
     }
+
+    inline std::vector<int32_t> invert(const std::vector<int32_t>& list) {
+        return map<int32_t, int32_t>(list, [](int32_t v) { return -v; });
+    }
 }
