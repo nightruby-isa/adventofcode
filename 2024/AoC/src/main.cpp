@@ -1,12 +1,14 @@
 #include <iostream>
 
-#include "day01/day01.hpp"
-#include "day02/day02.hpp"
-#include "day03/day03.hpp"
-#include "day04/day04.hpp"
-#include "day05/day05.hpp"
-#include "day06/day06.hpp"
-#include "day08/day08.hpp"
+// #include "day01/day01.hpp"
+// #include "day02/day02.hpp"
+// #include "day03/day03.hpp"
+// #include "day04/day04.hpp"
+// #include "day05/day05.hpp"
+// #include "day06/day06.hpp"
+// #include "day07/day07.hpp"
+// #include "day08/day08.hpp"
+#include "day09/day09.hpp"
 
 using namespace nightruby::aoc;
 
@@ -20,7 +22,8 @@ int main() {
     // runday05();
     // runday06();
     // runday07();
-    runday08();
+    // runday08();
+    runday09();
 
     return 0;
 }
