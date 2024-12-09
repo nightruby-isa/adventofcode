@@ -7,4 +7,10 @@ namespace nightruby::aoc {
         auto it = map.find(key);
         return it != map.end() ? it->second : fallback;
     }
+
+    template<typename K, typename V>
+    V findOrThrow(const std::unordered_map<K, V>& map, const K& key) {
+        auto it = map.find(key);
+        return it != map.end() ? it->second : throw std::exception("key not found");
+    }
 }

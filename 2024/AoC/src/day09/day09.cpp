@@ -13,11 +13,11 @@ void nightruby::aoc::runday09() {
 
     const auto state = readInput<State>("inputs/day09.txt", State(), convertLine);
     
-    std::cout << "Challenge 1: ";
+    std::cout << "Challenge 1: " << calcChecksum(cleanupFreeSpace(state.diskMap));
 
     std::cout << "\n";
     
-    std::cout << "Challenge 2: ";
+    std::cout << "Challenge 2: " << calcChecksum(basicDefrag(state.diskMap));
 
     std::cout << "\n\n";
 }
