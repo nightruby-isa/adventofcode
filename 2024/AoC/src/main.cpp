@@ -8,7 +8,6 @@
 #include "day06/day06.hpp"
 #include "day07/day07.hpp"
 #include "day08/day08.hpp"
-#include "day09/day09.hpp"
 #include "day10/day10.hpp"
 
 using namespace nightruby::aoc;
