@@ -12,12 +12,15 @@ void nightruby::aoc::runday13() {
     std::cout << "Day 13\n";
 
     const auto state = readInput<State>("inputs/day13.txt", State(), convertLine);
+    if (!state.tempLines.empty()) {
+        throw std::exception("malformed input");
+    }
     
-    std::cout << "Challenge 1: ";
+    std::cout << "Challenge 1: " << calcOptimizedTokenPrice(state.machines);
 
     std::cout << "\n";
     
-    std::cout << "Challenge 2: ";
+    std::cout << "Challenge 2: " << calcOptimizedTokenPrice(state.machines, Vector(10000000000000, 10000000000000));
 
     std::cout << "\n\n";
 }
