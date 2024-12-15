@@ -2,14 +2,6 @@
 
 #include "helper/string.hpp"
 
-nightruby::aoc::day13::Vector nightruby::aoc::day13::Vector::invert() {
-    return {-x, -y};
-}
-
-nightruby::aoc::day13::Vector nightruby::aoc::day13::Vector::operator+(Vector v) {
-    return {x+v.x, y+v.y};
-}
-
 nightruby::aoc::day13::State nightruby::aoc::day13::convertLine(const std::string& line, const State& state) {
     if (line.empty()) {
         return state;

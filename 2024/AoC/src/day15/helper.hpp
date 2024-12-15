@@ -3,17 +3,9 @@
 #include <string>
 #include <vector>
 
+#include "helper/math.hpp"
+
 namespace nightruby::aoc::day15 {
-    struct Vector {
-        int64_t x;
-        int64_t y;
-
-        Vector operator+(Vector a);
-        Vector operator-(Vector a);
-
-        bool operator==(const Vector& a) const;
-    };
-
     struct State {
         std::vector<std::vector<char>> map;
         Vector robotPosition;

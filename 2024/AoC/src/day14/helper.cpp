@@ -4,18 +4,6 @@
 
 #include "helper/string.hpp"
 
-nightruby::aoc::day14::Vector nightruby::aoc::day14::Vector::operator+(Vector a) {
-    return Vector(x+a.x, y+a.y);
-}
-
-nightruby::aoc::day14::Vector nightruby::aoc::day14::Vector::operator*(int32_t a) {
-    return Vector(x*a, y*a);
-}
-
-nightruby::aoc::day14::Vector nightruby::aoc::day14::Vector::operator/(int32_t a) {
-    return Vector(x/a, y/a);
-}
-
 nightruby::aoc::day14::State nightruby::aoc::day14::convertLine(const std::string& line, const State& state) {
     std::vector robotData = getMatchedGroups(line, "p=([0-9]+),([0-9]+) v=(-?[0-9]+),(-?[0-9]+)");
 
@@ -29,7 +17,7 @@ nightruby::aoc::day14::State nightruby::aoc::day14::convertLine(const std::strin
     return {.robots = robots};
 }
 
-std::vector<nightruby::aoc::day14::Vector> nightruby::aoc::day14::simulateRobots(std::vector<std::pair<Vector, Vector>> robots, Vector size, int32_t seconds) {
+std::vector<Vector> nightruby::aoc::day14::simulateRobots(std::vector<std::pair<Vector, Vector>> robots, Vector size, int32_t seconds) {
     std::vector<Vector> newRobotPositions;
     auto offset = size * seconds;
     

@@ -3,18 +3,9 @@
 #include <string>
 #include <vector>
 
+#include "helper/math.hpp"
+
 namespace nightruby::aoc::day14 {
-    struct Vector {
-        int32_t x;
-        int32_t y;
-
-        Vector operator+(Vector a);
-
-        Vector operator*(int32_t a);
-
-        Vector operator/(int32_t a);
-    };
-    
     struct State {
         std::vector<std::pair<Vector, Vector>> robots;
     };

@@ -3,16 +3,9 @@
 #include <string>
 #include <vector>
 
+#include "helper/math.hpp"
+
 namespace nightruby::aoc::day13 {
-    struct Vector {
-        int64_t x;
-        int64_t y;
-
-        Vector invert();
-        
-        Vector operator+(Vector v);
-    };
-
     struct Machine {
         Vector a;
         Vector b;

@@ -1,21 +1,8 @@
 ﻿#include "helper.hpp"
 
 #include <queue>
-#include <set>
 
 #include "helper/string.hpp"
-
-nightruby::aoc::day15::Vector nightruby::aoc::day15::Vector::operator+(Vector a) {
-    return Vector(x+a.x, y+a.y);
-}
-
-nightruby::aoc::day15::Vector nightruby::aoc::day15::Vector::operator-(Vector a) {
-    return Vector(x-a.x, y-a.y);
-}
-
-bool nightruby::aoc::day15::Vector::operator==(const Vector& a) const {
-    return x==a.x && y == a.y;
-}
 
 nightruby::aoc::day15::State nightruby::aoc::day15::convertLine(const std::string& line, const State& state) {
     if (line.empty()) {
@@ -44,7 +31,7 @@ nightruby::aoc::day15::State nightruby::aoc::day15::convertLine(const std::strin
     return { .map = map, .robotPosition = robotPosition, .movements = state.movements };
 }
 
-std::pair<std::vector<std::vector<char>>, nightruby::aoc::day15::Vector> nightruby::aoc::day15::simulateMovement(
+std::pair<std::vector<std::vector<char>>, Vector> nightruby::aoc::day15::simulateMovement(
     std::vector<std::vector<char>> map,
     Vector robot,
     std::vector<char> movements) {
@@ -114,7 +101,7 @@ int64_t nightruby::aoc::day15::calcWarehouseGPS(std::vector<std::vector<char>> m
     return gpsSum;
 }
 
-std::pair<std::vector<std::vector<char>>, nightruby::aoc::day15::Vector> nightruby::aoc::day15::inflateWarehouse(
+std::pair<std::vector<std::vector<char>>, Vector> nightruby::aoc::day15::inflateWarehouse(
     std::vector<std::vector<char>> map,
     Vector robot) {
     Vector newRobot(robot.x, robot.y*2);
@@ -144,7 +131,7 @@ std::pair<std::vector<std::vector<char>>, nightruby::aoc::day15::Vector> nightru
     return {newMap, newRobot};
 }
 
-std::pair<std::vector<std::vector<char>>, nightruby::aoc::day15::Vector> nightruby::aoc::day15::simulateWideWarehouse(
+std::pair<std::vector<std::vector<char>>, Vector> nightruby::aoc::day15::simulateWideWarehouse(
     std::vector<std::vector<char>> map,
     Vector robot,
     std::vector<char> movements) {
