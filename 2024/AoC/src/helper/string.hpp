@@ -44,6 +44,15 @@ namespace nightruby::aoc {
         return substrs;
     }
 
+    inline int64_t firstMatch(const std::string& s, const std::string& regex) {
+        std::vector<std::string> groups;
+        
+        const std::regex rgx(regex);
+        std::smatch match;
+
+        return std::regex_search(s, match, rgx) ? match.position(0) : -1;
+    }
+    
     inline bool matches(const std::string& s, const std::string& regex) {
         std::vector<std::string> groups;
         
