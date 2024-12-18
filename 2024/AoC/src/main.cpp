@@ -15,6 +15,8 @@
 #include "day13/day13.hpp"
 #include "day14/day14.hpp"
 #include "day15/day15.hpp"
+#include "day16/day16.hpp"
+#include "day17/day17.hpp"
 
 using namespace nightruby::aoc;
 
@@ -35,7 +37,9 @@ int main() {
     // runday12();
     // runday13();
     // runday14();
-    runday15();
+    // runday15();
+    // runday16();
+    runday17();
 
     return 0;
 }

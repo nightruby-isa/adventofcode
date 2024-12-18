@@ -15,6 +15,13 @@ struct Vector {
     bool operator==(const Vector& a) const;
 };
 
+template<>
+struct std::hash<Vector> {
+    auto operator()(const Vector &v) const -> size_t {
+        return hash<string>()(std::to_string(v.x) + ":" + std::to_string(v.y));
+    }
+};
+
 inline Vector Vector::invert() const {
     return Vector(-x, -y);
 }
