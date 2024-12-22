@@ -18,6 +18,7 @@
 #include "day16/day16.hpp"
 #include "day17/day17.hpp"
 #include "day18/day18.hpp"
+#include "day20/day20.hpp"
 #include "day21/day21.hpp"
 #include "day22/day22.hpp"
 
@@ -44,7 +45,8 @@ int main() {
     // runday16();
     // runday17();
     // runday18();
-    runday21();
+    runday20();
+    // runday21();
     // runday22();
 
     return 0;
