@@ -22,6 +22,7 @@
 #include "day21/day21.hpp"
 #include "day22/day22.hpp"
 #include "day23/day23.hpp"
+#include "day24/day24.hpp"
 
 using namespace nightruby::aoc;
 
@@ -49,7 +50,8 @@ int main() {
     // runday20();
     // runday21();
     // runday22();
-    runday23();
-
+    // runday23();
+    runday24();
+    
     return 0;
 }
