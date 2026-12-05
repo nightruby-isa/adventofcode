@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode.Loader;
+﻿namespace AdventOfCode;
 
 public static class CodeHelperExtensions
 {
