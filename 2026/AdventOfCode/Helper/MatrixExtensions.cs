@@ -2,6 +2,22 @@
 
 public static class MatrixExtensions
 {
+    public static T[,] ToMatrix<T>(this IEnumerable<T[]> data)
+    {
+        var intData = data.ToArray();
+        var matrix = new T[intData.Length, intData[0].Length];
+
+        for(var x = 0; x < intData.Length; x++)
+        {
+            for (var y = 0; y < intData[0].Length; y++)
+            {
+                matrix[x, y] = intData[x][y];
+            }
+        }
+
+        return matrix;
+    }
+    
     public static T[,] ToMatrix<T,V>(this IEnumerable<V[]> data, Func<V, T> converter)
     {
         var intData = data.ToArray();
