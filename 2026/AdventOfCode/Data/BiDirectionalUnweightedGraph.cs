@@ -9,6 +9,56 @@ public class BiDirectionalUnweightedGraph<T> where T : IEquatable<T>
     private ISet<Edge<T>> _edges = new HashSet<Edge<T>>();
 
     public int Degree { get; private set; } = 0;
+    
+    public Dictionary<T, (int x, int y)> EmbedGraph()
+    {
+        if (Degree > 4) throw new InvalidOperationException($"Graph with degree {Degree} cannot be embedded.");
+
+        var coordinatesByValue = new Dictionary<T, (int x, int y)>();
+
+        var startCorner = _nodes.First(n => n.Degree == 2);
+        coordinatesByValue.Add(startCorner.Value, (0,0));
+        var startSides = startCorner.Edges.ToList();
+        coordinatesByValue.Add(startSides[0].Value, (0,1));
+        coordinatesByValue.Add(startSides[1].Value, (1,0));
+        var queue = new Queue<Node<T>>(startSides);
+
+        while (queue.Any())
+        {
+            var node = queue.Dequeue();
+            var coords = coordinatesByValue[node.Value];
+
+            foreach (var neighbor in node.Edges)
+            {
+                if (coordinatesByValue.ContainsKey(neighbor.Value)) continue;
+                
+                var next = neighbor.Edges
+                    .Where(e => coordinatesByValue.ContainsKey(e.Value))
+                    .Select(e => coordinatesByValue[e.Value])
+                    .ToList();
+
+                if (next.Any(n => n.y > coords.y))
+                {
+                    coordinatesByValue.Add(neighbor.Value, (coords.x, coords.y + 1));
+                }
+                else
+                {
+                    if (coords.x == 0 && next.Count == 1 && next[0].y == coords.y)
+                    {
+                        coordinatesByValue.Add(neighbor.Value, (coords.x, coords.y + 1));
+                    }
+                    else
+                    {
+                        coordinatesByValue.Add(neighbor.Value, (coords.x + 1, coords.y));
+                    }
+                }
+
+                queue.Enqueue(neighbor);
+            }
+        }
+
+        return coordinatesByValue;
+    }
 
     public void AddEdge(T from, T to)
     {

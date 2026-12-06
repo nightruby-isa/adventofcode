@@ -13,6 +13,38 @@ public static class Day06
         Console.WriteLine($"Part 1: {center}");
     }
 
+    [AdventOfCodeTask(day: 6, challengeType: ChallengeType.Second)]
+    public static void Run2()
+    {
+        var graph = CreateGraph();
+        var coordinate = graph.EmbedGraph();
+
+        var c1 = coordinate[1]; // 47,30
+        var c2 = coordinate[2]; // 29,59
+        var c3 = coordinate[3]; // 56,35
+        var cout = coordinate[2026];
+        
+        var ds = (c2.x-c1.x)*(c3.y-c1.y) - (c2.y-c1.y)*(c3.x-c1.x);
+        // (29 - 47) * (35 - 30) -   (59 - 30) * (56 - 47); = -351;
+        if (ds > 0)
+        {
+            cout = (-cout.x, cout.y);
+        }
+        
+        var asource = Math.Atan2(c2.y - c1.y, c2.x - c1.x);
+        var at = Math.Atan2(59 - 30, 29 - 47);
+        var delta = asource - at;
+        var cos = Math.Cos(delta);
+        var sin = Math.Sin(delta);
+
+        var c1rot = (x: (int)Math.Round(c1.x * cos - c1.y * sin), y: (int)Math.Round(c1.x * sin + c1.y * cos));
+        cout = ((int)Math.Round(cout.x*cos - cout.y*sin), (int)Math.Round(cout.x*sin + cout.y*cos));
+        
+        cout = (cout.x + (47 - c1rot.x), cout.y + (30 - c1rot.y));
+        
+        Console.WriteLine($"Part 2: {cout.x},{cout.y}");
+    }
+
     private static BiDirectionalUnweightedGraph<long> CreateGraph()
     {
         var graph = new BiDirectionalUnweightedGraph<long>();
