@@ -18,6 +18,22 @@ public static class MatrixExtensions
         return matrix;
     }
     
+    public static char[,] ToMatrix(this IEnumerable<string> data)
+    {
+        var intData = data.ToArray();
+        var matrix = new char[intData.Length, intData[0].Length];
+
+        for(var x = 0; x < intData.Length; x++)
+        {
+            for (var y = 0; y < intData[0].Length; y++)
+            {
+                matrix[x, y] = intData[x][y];
+            }
+        }
+
+        return matrix;
+    }
+    
     public static T[,] ToMatrix<T,V>(this IEnumerable<V[]> data, Func<V, T> converter)
     {
         var intData = data.ToArray();
@@ -41,6 +57,25 @@ public static class MatrixExtensions
             for (int c = 0; c < array.GetLength(1); c++)
             {
                 yield return (r, c, array[r, c]);
+            }
+        }
+    }
+
+    extension<TMatix>(TMatix[,] matrix)
+    {
+        public IEnumerable<TMatix> Row(int i)
+        {
+            for (var c = 0; c < matrix.GetLength(1); c++)
+            {
+                yield return matrix[i, c];
+            }
+        }
+        
+        public IEnumerable<TRes> Flaten<TRes>(Func<IEnumerable<TMatix>, TRes> selector)
+        {
+            for (var r = 0; r < matrix.GetLength(0); r++)
+            {
+                yield return selector(matrix.Row(r));
             }
         }
     }
