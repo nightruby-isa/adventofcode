@@ -13,6 +13,6 @@ var challangeType = Console.ReadLine() switch
     _ => throw new NotImplementedException()
 };
 
-AdventOfCodeTaskLoader.Execute(day, challangeType);
+await AdventOfCodeTaskLoader.ExecuteAsync(day, challangeType);
 
 Console.WriteLine($"Day {day} {challangeType} part executed at: {DateTime.Now}");

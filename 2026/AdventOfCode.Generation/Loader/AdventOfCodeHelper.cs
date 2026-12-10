@@ -39,22 +39,27 @@ public static class AdventOfCodeHelper
         namespace {{Namespace}};
 
         public static class {{TaskLoaderName}} {
-            private static readonly IDictionary<(int, {{ChallengeTypeName}}), Action> TaskMethods = new Dictionary<(int, ChallengeType), Action>() {
+            private static readonly IDictionary<(int, {{ChallengeTypeName}}), Func<Task>> TaskMethods = new Dictionary<(int, ChallengeType), Func<Task>>() {
                 {{string.Join(",\n        ", taskMethodEntries)}}
             };
             
-            public static void Execute(int day, {{ChallengeTypeName}} challengeType) {
+            public static async Task ExecuteAsync(int day, {{ChallengeTypeName}} challengeType) {
                 if (!TaskMethods.TryGetValue((day, challengeType), out var taskMethod)) {
                     throw new InvalidOperationException($"Given Day {day} with ChallengeType {challengeType} is not registered with {{AttributeName}}.");
                 }
                 
-                taskMethod();
+                await taskMethod();
             }
         }
         """;
 
     public static string TaskMethodEntry(string dayCode, string challengeTypeCode, string fullyQualifiedClassName, string methodName) =>
         $$"""
-        {({{dayCode}}, {{challengeTypeCode}}), {{fullyQualifiedClassName}}.{{methodName}}}
+        {({{dayCode}}, {{challengeTypeCode}}), () => {{{fullyQualifiedClassName}}.{{methodName}}(); return Task.CompletedTask;} }
         """;
+
+    public static string TaskMethodAsyncEntry(string dayCode, string challengeTypeCode, string fullyQualifiedClassName, string methodName) =>
+        $$"""
+          {({{dayCode}}, {{challengeTypeCode}}), {{fullyQualifiedClassName}}.{{methodName}}}
+          """;
 }

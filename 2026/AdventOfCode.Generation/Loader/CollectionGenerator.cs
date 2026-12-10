@@ -36,11 +36,17 @@ public class CollectionGenerator : IIncrementalGenerator
     private static void ExecuteEntryMethods(SourceProductionContext spc, ImmutableArray<GenerationData?> generationDatas)
     {
         var source = AdventOfCodeHelper.TaskLoaderClass(
-            taskMethodEntries: generationDatas.Select(gd => AdventOfCodeHelper.TaskMethodEntry(
-                dayCode: gd.AttributeData.ConstructorArguments[0].ToCSharpString(),
-                challengeTypeCode: gd.AttributeData.ConstructorArguments[1].ToCSharpString(),
-                fullyQualifiedClassName: gd.FullyQualifiedTypeName,
-                methodName: gd.MethodName)));
+            taskMethodEntries: generationDatas.Select(gd => gd.IsAsync
+                ? AdventOfCodeHelper.TaskMethodAsyncEntry(
+                    dayCode: gd.AttributeData.ConstructorArguments[0].ToCSharpString(),
+                    challengeTypeCode: gd.AttributeData.ConstructorArguments[1].ToCSharpString(),
+                    fullyQualifiedClassName: gd.FullyQualifiedTypeName,
+                    methodName: gd.MethodName)
+                : AdventOfCodeHelper.TaskMethodEntry(
+                    dayCode: gd.AttributeData.ConstructorArguments[0].ToCSharpString(),
+                    challengeTypeCode: gd.AttributeData.ConstructorArguments[1].ToCSharpString(),
+                    fullyQualifiedClassName: gd.FullyQualifiedTypeName,
+                    methodName: gd.MethodName)));
         
         spc.AddSource($"{AdventOfCodeHelper.TaskLoaderName}.g.cs", SourceText.From(source, Encoding.UTF8));
     }
@@ -58,11 +64,13 @@ public class CollectionGenerator : IIncrementalGenerator
         return new GenerationData(
             FullyQualifiedTypeName: methodSymbol.ContainingType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat),
             MethodName: methodSymbol.Name,
+            IsAsync: !methodSymbol.ReturnsVoid,
             AttributeData: ctx.Attributes.First());
     }
 
     private record GenerationData(
         string FullyQualifiedTypeName,
         string MethodName,
+        bool IsAsync,
         AttributeData AttributeData);
 }
